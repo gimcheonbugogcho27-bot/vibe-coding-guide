@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>선생님을 위한 바이브코딩 입문서</title>
+<style>
+  :root {
+    --bg: #faf7f2;
+    --card: #ffffff;
+    --ink: #2b2b2b;
+    --muted: #6b6b6b;
+    --accent: #d9703c;
+    --accent-2: #3c7dd9;
+    --ok: #3a9a5b;
+    --line: #e7e1d6;
+    --code: #f3efe7;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  header {
+    background: linear-gradient(135deg, #d9703c, #f0a35e);
+    color: #fff;
+    padding: 56px 24px 44px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 10px; font-size: 2rem; }
+  header p { margin: 0; opacity: .95; }
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(250,247,242,.96);
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto; white-space: nowrap;
+  }
+  nav a {
+    display: inline-block; padding: 12px 14px;
+    color: var(--ink); text-decoration: none; font-size: .92rem;
+  }
+  nav a:hover { color: var(--accent); }
+  main { max-width: 900px; margin: 0 auto; padding: 24px 20px 80px; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 28px 20px;
+    margin: 24px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,.03);
+  }
+  h2 { margin-top: 0; font-size: 1.5rem; border-left: 6px solid var(--accent); padding-left: 12px; }
+  h3 { margin: 26px 0 8px; font-size: 1.15rem; color: var(--accent-2); }
+  p.lead { color: var(--muted); }
+  code {
+    background: var(--code); padding: 2px 6px; border-radius: 5px;
+    font-family: Consolas, "D2Coding", monospace; font-size: .92em;
+  }
+  pre {
+    background: #1f2430; color: #e7ecf5; padding: 14px 16px;
+    border-radius: 10px; overflow-x: auto; font-size: .9rem;
+    font-family: Consolas, "D2Coding", monospace;
+  }
+  pre code { background: none; padding: 0; color: inherit; }
+  .box {
+    border-radius: 10px; padding: 14px 16px; margin: 16px 0;
+    background: #eef5ff; border: 1px solid #cfe1fb;
+  }
+  .box.tip { background: #eefaf2; border-color: #c4e8d2; }
+  .box.warn { background: #fff5ea; border-color: #f5d3ab; }
+  .box strong:first-child { display: block; margin-bottom: 4px; }
+  .steps { counter-reset: step; list-style: none; padding: 0; }
+  .steps li {
+    counter-increment: step; position: relative;
+    padding: 10px 12px 10px 52px; margin: 8px 0;
+    background: #fbfaf7; border: 1px solid var(--line); border-radius: 10px;
+  }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 12px; top: 10px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: bold;
+    display: flex; align-items: center; justify-content: center; font-size: .9rem;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .95rem; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f6f1e8; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 14px 0; }
+  .card {
+    border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fff;
+  }
+  .card h4 { margin: 0 0 6px; color: var(--accent-2); }
+  .card p { margin: 0; font-size: .93rem; color: var(--muted); }
+  .flow {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    justify-content: center; margin: 18px 0; font-weight: bold;
+  }
+  .flow span {
+    background: #fff; border: 2px solid var(--accent); border-radius: 22px;
+    padding: 8px 14px; font-size: .95rem;
+  }
+  .flow em { font-style: normal; color: var(--accent); }
+  .check li { list-style: none; margin: 6px 0; }
+  .check input { margin-right: 8px; transform: scale(1.2); }
+  .check label { cursor: pointer; }
+  .progress { font-weight: bold; color: var(--ok); }
+  details { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 10px 0; background: #fcfbf8; }
+  summary { cursor: pointer; font-weight: bold; }
+  footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 20px; }
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.5rem; }
+    section { padding: 20px 16px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>선생님을 위한 바이브코딩 입문서</h1>
+  <p>코드를 몰라도 Claude와 대화하며 나만의 학급 도구를 만드는 법</p>
+</header>
+
+<nav>
+  <a href="#intro">시작하기</a>
+  <a href="#concept">바이브코딩이란</a>
+  <a href="#tools">준비물</a>
+  <a href="#lang">프로그래밍 기초</a>
+  <a href="#github">GitHub</a>
+  <a href="#pages">GitHub Pages</a>
+  <a href="#supabase">Supabase</a>
+  <a href="#render">Render</a>
+  <a href="#uptime">UptimeRobot</a>
+  <a href="#flow">전체 흐름</a>
+  <a href="#glossary">용어사전</a>
+  <a href="#checklist">체크리스트</a>
+</nav>
+
+<main>
+
+<!-- ============ 1. 시작하기 ============ -->
+<section id="intro">
+  <h2>1. 이 안내서를 읽는 법</h2>
+  <p class="lead">프로그래밍을 전공하지 않은 초등학교 선생님을 위해 만들었습니다. 위에서부터 차례대로 읽어도 되고, 필요한 메뉴만 골라 읽어도 됩니다.</p>
+  <div class="grid">
+    <div class="card"><h4>처음이라면</h4><p>2 → 3 → 4 순서로 읽고 직접 따라 해 보세요.</p></div>
+    <div class="card"><h4>학급 앱을 만들고 싶다면</h4><p>GitHub → Render → UptimeRobot 순서가 가장 자주 쓰입니다.</p></div>
+    <div class="card"><h4>데이터가 필요하다면</h4><p>Supabase 메뉴를 보세요. 학생 기록 저장에 쓰입니다.</p></div>
+  </div>
+  <div class="box warn">
+    <strong>개인정보 주의</strong>
+    학생 이름, 생년월일, 사진 등 개인정보는 공개 저장소(GitHub Public)나 공개 웹페이지에 올리지 마세요. 이 안내서의 예시는 모두 가상의 내용입니다.
+  </div>
+</section>
+
+<!-- ============ 2. 바이브코딩이란 ============ -->
+<section id="concept">
+  <h2>2. 바이브코딩이란?</h2>
+  <p>‘바이브(vibe)’는 ‘분위기, 느낌’이라는 뜻입니다. <strong>바이브코딩</strong>은 코드를 한 줄 한 줄 직접 짜는 대신, <strong>하고 싶은 것을 말로 설명하면 AI가 코드를 써 주고 우리는 결과를 보며 고쳐 나가는 방식</strong>입니다.</p>
+
+  <h3>전통적인 방식 vs 바이브코딩</h3>
+  <table>
+    <tr><th></th><th>전통적인 방식</th><th>바이브코딩</th></tr>
+    <tr><td>시작</td><td>문법과 언어를 먼저 배움</td><td>만들고 싶은 결과를 말로 설명</td></tr>
+    <tr><td>작업</td><td>코드를 직접 입력</td><td>AI에게 요청 → 결과 확인 → 수정 요청</td></tr>
+    <tr><td>필요한 능력</td><td>문법 지식, 디버깅 경험</td><td>무엇이 필요한지 명확히 말하는 힘</td></tr>
+    <tr><td>예시</td><td>“타이머 버튼 이벤트를 addEventListener로…”</td><td>“5분 카운트다운 타이머를 만들어 줘. 끝나면 소리가 나게.”</td></tr>
+  </table>
+
+  <h3>좋은 요청(프롬프트)의 3요소</h3>
+  <div class="grid">
+    <div class="card"><h4>① 목적</h4><p>무엇을 하는 도구인지 한 문장으로</p></div>
+    <div class="card"><h4>② 사용자</h4><p>누가 쓰는지 (예: 4학년 학생, 교사)</p></div>
+    <div class="card"><h4>③ 조건</h4><p>화면 크기, 색, 꼭 있어야 할 기능</p></div>
+  </div>
+  <pre><code>예시 요청
+"우리 반 모둠 점수판을 만들어 줘.
+ - 목적: 6개 모둠의 점수를 교실 전자칠판에 띄움
+ - 사용자: 교사가 버튼으로 점수를 올리고 내림
+ - 조건: 글씨는 크게, 태블릿 가로 화면에 맞게, 색은 파스텔톤"</code></pre>
+
+  <div class="box tip">
+    <strong>바이브코딩의 반복 루프</strong>
+    요청 → 결과 확인 → “여기는 좋아, 이 버튼 색만 바꿔 줘” → 다시 확인 → 오류가 나면 오류 메시지를 그대로 복사해서 붙여넣기.
+    <br>오류 메시지를 그대로 붙여넣는 것만으로도 대부분 해결됩니다.
+  </div>
+</section>
+
+<!-- ============ 3. 준비물 ============ -->
+<section id="tools">
+  <h2>3. 준비물 한눈에 보기</h2>
+  <table>
+    <tr><th>도구</th><th>역할</th><th>비유</th></tr>
+    <tr><td><strong>Claude Pro</strong></td><td>코드를 써 주는 AI 조수, 대화하며 만들기</td><td>옆에 앉은 코딩 선생님</td></tr>
+    <tr><td><strong>GitHub</strong></td><td>코드와 파일을 보관하는 저장소</td><td>학급 자료 공유 폴더</td></tr>
+    <tr><td><strong>GitHub Pages</strong></td><td>저장소의 웹페이지를 누구나 볼 수 있게 공개(무료)</td><td>학교 홈페이지 게시판</td></tr>
+    <tr><td><strong>Render</strong></td><td>서버 프로그램을 인터넷에 올려 주는 배포 서비스</td><td>무대 설치 기사</td></tr>
+    <tr><td><strong>Supabase</strong></td><td>데이터(글, 점수, 기록)를 저장하는 데이터베이스</td><td>학급 기록장</td></tr>
+    <tr><td><strong>UptimeRobot</strong></td><td>사이트가 잠들지 않도록 주기적으로 접속해 주는 감시 도구</td><td>자동 알람 시계</td></tr>
+  </table>
+  <div class="box">
+    <strong>Claude Pro 활용 팁</strong>
+    Claude 대화창에서 코드를 요청하면 파일 단위로 결과를 받을 수 있습니다. 긴 작업은 한 번에 요청하기보다 <em>작은 기능부터 하나씩</em> 추가하는 것이 실패가 적습니다. 요금제·사용량 한도 등 세부 내용은 Claude 공식 도움말에서 최신 정보를 확인하세요.
+  </div>
+</section>
+
+<!-- ============ 4. 프로그래밍 기초 ============ -->
+<section id="lang">
+  <h2>4. 프로그래밍 언어 기초 (눈으로 이해하기)</h2>
+  <p class="lead">바이브코딩을 하더라도 아래 다섯 가지의 역할만 알고 있으면 AI의 설명과 오류 메시지를 훨씬 잘 이해할 수 있습니다.</p>
+
+  <div class="grid">
+    <div class="card"><h4>HTML</h4><p>웹페이지의 뼈대. 제목, 글, 버튼, 그림을 놓는 역할</p></div>
+    <div class="card"><h4>CSS</h4><p>웹페이지의 옷. 색, 글자 크기, 배치를 정하는 역할</p></div>
+    <div class="card"><h4>JavaScript</h4><p>웹페이지의 움직임. 버튼을 누르면 무언가 일어나게 하는 역할</p></div>
+    <div class="card"><h4>Node.js</h4><p>컴퓨터(서버)에서도 JavaScript를 실행하게 해 주는 도구</p></div>
+    <div class="card"><h4>Python 3</h4><p>읽기 쉬운 문법의 범용 언어. 데이터 처리와 AI 분야에 많이 쓰임</p></div>
+  </div>
+
+  <h3>(1) HTML — 뼈대 만들기</h3>
+  <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;body&gt;
+  &lt;h1&gt;오늘의 학급 목표&lt;/h1&gt;
+  &lt;p&gt;함께 웃으며 배우기&lt;/p&gt;
+  &lt;button&gt;눌러 보기&lt;/button&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <p><strong>읽는 법:</strong> <code>&lt;h1&gt;</code>처럼 꺾쇠로 감싼 것을 <strong>태그</strong>라고 부릅니다. 태그는 열고(<code>&lt;h1&gt;</code>) 닫는(<code>&lt;/h1&gt;</code>) 짝이 있습니다.</p>
+
+  <h3>(2) CSS — 꾸미기</h3>
+  <pre><code>h1 {
+  color: #d9703c;      /* 글자 색 */
+  font-size: 40px;     /* 글자 크기 */
+}
+button {
+  background: #3c7dd9;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+}</code></pre>
+  <p><strong>읽는 법:</strong> 선택할 대상(<code>h1</code>) 다음 중괄호 안에 <strong>속성: 값;</strong> 형태로 씁니다. <code>/* */</code>는 설명 주석입니다.</p>
+
+  <h3>(3) JavaScript — 움직이게 하기</h3>
+  <pre><code>let score = 0;                       // 변수: 값을 담는 상자
+
+function addPoint() {                // 함수: 하나의 동작 묶음
+  score = score + 1;
+  document.getElementById("show").textContent = score;
+}</code></pre>
+  <pre><code>&lt;p&gt;현재 점수: &lt;span id="show"&gt;0&lt;/span&gt;&lt;/p&gt;
+&lt;button onclick="addPoint()"&gt;+1점&lt;/button&gt;</code></pre>
+  <p><strong>핵심 개념 3가지:</strong></p>
+  <table>
+    <tr><th>개념</th><th>뜻</th><th>학급 예시</th></tr>
+    <tr><td>변수</td><td>값을 저장하는 상자</td><td>모둠 점수, 학생 수</td></tr>
+    <tr><td>조건문 <code>if</code></td><td>“만약 ~라면”</td><td>점수가 10점 이상이면 축하 메시지</td></tr>
+    <tr><td>반복문 <code>for</code></td><td>같은 일을 여러 번</td><td>27명 이름을 차례로 보여주기</td></tr>
+  </table>
+
+  <h3>(4) Node.js — 서버 쪽 JavaScript</h3>
+  <p>Node.js는 컴퓨터에서 JavaScript를 실행하는 도구입니다. 웹 서버를 만들거나 데이터베이스와 연결할 때 쓰입니다. 바이브코딩에서는 AI가 만들어 준 <code>package.json</code> 파일을 보고 아래 명령을 입력하는 정도만 알면 됩니다.</p>
+  <pre><code>node -v          # 설치된 Node.js 버전 확인
+npm install      # 필요한 부품(패키지) 설치
+npm start        # 프로그램 실행</code></pre>
+  <div class="box tip">
+    <strong>설치 방법</strong>
+    nodejs.org에 들어가 <strong>LTS(장기 지원)</strong> 버전을 내려받아 기본 설정대로 설치하세요. 설치 후 터미널(명령 프롬프트)을 껐다 켜야 인식됩니다.
+  </div>
+
+  <h3>(5) Python 3 — 읽기 쉬운 언어</h3>
+  <pre><code>name = "민수"
+score = 12
+
+if score >= 10:
+    print(name + " 학생, 축하합니다!")
+else:
+    print(name + " 학생, 다음엔 더 잘할 수 있어요!")
+
+for i in range(1, 4):
+    print(i, "모둠 발표 준비")</code></pre>
+  <p><strong>읽는 법:</strong> Python은 <strong>들여쓰기(칸 띄우기)</strong>로 묶음을 표현합니다. <code>:</code> 뒤의 줄은 같은 칸만큼 안쪽으로 들여씁니다.</p>
+  <div class="box tip">
+    <strong>설치 확인</strong>
+    터미널에 <code>python3 --version</code>(맥) 또는 <code>python --version</code>(윈도우)을 입력해 3.x가 나오면 준비 완료입니다. 공식 사이트 python.org에서 내려받을 수 있습니다.
+  </div>
+
+  <h3>언어별로 무엇을 맡을까?</h3>
+  <table>
+    <tr><th>무엇을 만들까</th><th>주로 쓰는 언어</th></tr>
+    <tr><td>웹페이지 화면</td><td>HTML + CSS + JavaScript</td></tr>
+    <tr><td>서버 기능(저장, 로그인)</td><td>Node.js 또는 Python</td></tr>
+    <tr><td>데이터 정리, 자동화 계산</td><td>Python</td></tr>
+    <tr><td>학급 데이터 보관</td><td>Supabase (데이터베이스)</td></tr>
+  </table>
+</section>
+
+<!-- ============ 5. GitHub ============ -->
+<section id="github">
+  <h2>5. GitHub 사용법</h2>
+  <p class="lead">GitHub는 코드와 파일을 보관하고 버전(수정 기록)을 남기는 곳입니다. 잘못 고쳐도 이전 버전으로 되돌릴 수 있어 안심입니다.</p>
+
+  <h3>용어 3가지</h3>
+  <div class="grid">
+    <div class="card"><h4>저장소(Repository)</h4><p>프로젝트 폴더 하나. 예: <code>classhub</code></p></div>
+    <div class="card"><h4>커밋(Commit)</h4><p>“이만큼 고쳤어요”라는 저장 기록 한 건</p></div>
+    <div class="card"><h4>업로드/푸시(Push)</h4><p>내 컴퓨터의 변경 내용을 GitHub로 올리기</p></div>
+  </div>
+
+  <h3>처음 저장소 만들기 (웹에서)</h3>
+  <ol class="steps">
+    <li>github.com에 가입하고 로그인합니다.</li>
+    <li>오른쪽 위 <strong>+</strong> → <strong>New repository</strong>를 누릅니다.</li>
+    <li>Repository name에 영문 이름(예: <code>my-class-tool</code>)을 입력합니다.</li>
+    <li>Public(누구나 보기)과 Private(나만 보기) 중 고릅니다. <strong>개인정보가 있다면 Private</strong>을 고르세요.</li>
+    <li><strong>Add a README file</strong>에 체크하고 <strong>Create repository</strong>를 누릅니다.</li>
+    <li><strong>Add file → Upload files</strong>로 <code>index.html</code> 같은 파일을 끌어다 놓고 <strong>Commit changes</strong>를 누릅니다.</li>
+  </ol>
+
+  <h3>Claude와 함께 GitHub 쓰기</h3>
+  <p>Claude가 만든 코드를 GitHub에 올리는 가장 쉬운 방법은 <strong>파일을 받아서 웹에서 업로드</strong>하는 것입니다. 여러 파일이라면 GitHub Desktop 같은 프로그램을 쓰면 편합니다.</p>
+  <div class="box warn">
+    <strong>비밀번호·열쇠 값은 절대 올리지 않기</strong>
+    Supabase 키, Render 비밀 설정 같은 값은 코드 파일에 직접 적지 마세요. 나중에 Render의 <em>Environment Variables</em> 메뉴에 따로 입력합니다.
+  </div>
+</section>
+
+<!-- ============ 6. GitHub Pages ============ -->
+<section id="pages">
+  <h2>6. GitHub Pages — 무료 웹사이트 공개</h2>
+  <p class="lead">저장소에 올린 <code>index.html</code>을 인터넷 주소로 바로 볼 수 있게 해 줍니다. 이 안내서도 이 방식으로 공개되어 있습니다.</p>
+  <ol class="steps">
+    <li>저장소의 <strong>Settings</strong> 탭을 엽니다.</li>
+    <li>왼쪽 메뉴에서 <strong>Pages</strong>를 누릅니다.</li>
+    <li><strong>Build and deployment → Source</strong>를 <em>Deploy from a branch</em>로 바꿉니다.</li>
+    <li>Branch는 <code>main</code>, 폴더는 <code>/ (root)</code>를 고르고 <strong>Save</strong>를 누릅니다.</li>
+    <li>1~2분 뒤 <code>https://아이디.github.io/저장소이름/</code> 주소에서 확인합니다.</li>
+  </ol>
+  <div class="box tip">
+    <strong>수정하면 어떻게 되나요?</strong>
+    파일을 고쳐서 GitHub에 올리면 자동으로 다시 배포됩니다. 반영이 늦으면 새로고침 대신 잠시 기다려 보세요.
+  </div>
+</section>
+
+<!-- ============ 7. Supabase ============ -->
+<section id="supabase">
+  <h2>7. Supabase — 데이터 저장하기</h2>
+  <p class="lead">Supabase는 글, 점수, 방문 기록처럼 <strong>계속 남겨야 하는 정보</strong>를 보관하는 데이터베이스 서비스입니다. 웹페이지는 잠깐 쓰고 사라지지만, 데이터는 Supabase에 남습니다.</p>
+
+  <h3>시작하기</h3>
+  <ol class="steps">
+    <li>supabase.com에 GitHub 계정으로 가입합니다.</li>
+    <li><strong>New project</strong>를 누르고 이름, 비밀번호(데이터베이스 비밀번호), 지역(Northeast Asia 계열)을 고릅니다.</li>
+    <li>프로젝트가 만들어질 때까지 잠시 기다립니다.</li>
+    <li>왼쪽 <strong>Table Editor</strong>에서 표를 만듭니다. 예: <code>scores</code> 표 (team, point 열).</li>
+    <li><strong>Project Settings → API</strong>에서 <code>Project URL</code>과 <code>anon public</code> 키를 확인합니다.</li>
+  </ol>
+
+  <h3>표(Table)는 엑셀 시트와 같습니다</h3>
+  <table>
+    <tr><th>id</th><th>team</th><th>point</th><th>created_at</th></tr>
+    <tr><td>1</td><td>해바라기 모둠</td><td>12</td><td>2026-03-02 09:10</td></tr>
+    <tr><td>2</td><td>무지개 모둠</td><td>9</td><td>2026-03-02 09:12</td></tr>
+  </table>
+
+  <div class="box warn">
+    <strong>키(API Key)는 두 종류 — 구분하세요</strong>
+    <code>anon public</code> 키는 웹페이지에 넣어도 되도록 설계된 공개용 키입니다. 하지만 <code>service_role</code> 키는 절대 공개 웹페이지나 GitHub에 올리면 안 됩니다. 또한 학생 개인정보를 저장한다면 Row Level Security(접근 권한 규칙)를 반드시 켜 두세요. 이 부분은 Claude에게 “보안 규칙을 함께 설정해 줘”라고 요청하세요.
+  </div>
+
+  <div class="box">
+    <strong>무료 플랜 주의</strong>
+    Supabase 무료 프로젝트는 일정 기간 접속이 없으면 자동으로 일시 정지될 수 있습니다. 다시 열 때는 대시보드에서 <em>Restore</em>를 누르면 됩니다. 요금·한도는 바뀔 수 있으니 공식 가격표에서 최신 정보를 확인하세요.
+  </div>
+</section>
+
+<!-- ============ 8. Render ============ -->
+<section id="render">
+  <h2>8. Render — 웹 서비스 인터넷에 올리기</h2>
+  <p class="lead">Render는 GitHub 저장소의 코드를 읽어 인터넷 주소를 붙여 주는 배포 서비스입니다. 서버 기능이 필요한 프로그램(Node.js, Python 등)을 올릴 때 씁니다.</p>
+
+  <h3>정적 사이트와 웹 서비스의 차이</h3>
+  <table>
+    <tr><th>종류</th><th>특징</th><th>예</th></tr>
+    <tr><td>Static Site</td><td>HTML/CSS/JS 파일만 있을 때. GitHub Pages로도 충분</td><td>안내서, 소개 페이지</td></tr>
+    <tr><td>Web Service</td><td>서버 코드(Node.js, Python)가 실행되어야 할 때</td><td>점수 저장, 로그인, 게임 서버</td></tr>
+  </table>
+
+  <h3>GitHub 저장소 연결하기</h3>
+  <ol class="steps">
+    <li>render.com에 GitHub 계정으로 가입하고 GitHub 연결을 허용합니다.</li>
+    <li><strong>New +</strong> → <strong>Web Service</strong> 또는 <strong>Static Site</strong>를 고릅니다.</li>
+    <li>방금 만든 저장소를 선택합니다.</li>
+    <li>Build Command(예: <code>npm install</code>)와 Start Command(예: <code>node server.js</code>)를 입력합니다. AI가 알려 준 값을 그대로 넣으면 됩니다.</li>
+    <li>비밀 값(키 등)은 <strong>Environment</strong> 메뉴에 <code>KEY_NAME = 값</code> 형태로 입력합니다.</li>
+    <li><strong>Create</strong>를 누르고 배포 로그(Logs)가 성공으로 끝나는지 확인합니다.</li>
+  </ol>
+
+  <div class="box tip">
+    <strong>Claude 커넥터 활용</strong>
+    Claude에 Render 커넥터를 연결하면 “배포 상태 알려 줘”, “로그에서 오류 찾아 줘”처럼 대화로 확인할 수 있습니다. 연결 방법은 Claude 설정의 커넥터 메뉴를 참고하세요.
+  </div>
+
+  <div class="box warn">
+    <strong>무료 웹 서비스는 잠듭니다</strong>
+    Render 무료 플랜의 웹 서비스는 일정 시간 접속이 없으면 잠듭니다. 다음 접속 때 깨어나느라 몇십 초 기다려야 할 수 있어요. 이때 아래 UptimeRobot이 도움을 줍니다.
+  </div>
+</section>
+
+<!-- ============ 9. UptimeRobot ============ -->
+<section id="uptime">
+  <h2>9. UptimeRobot — 잠들지 않게 깨워 두기</h2>
+  <p class="lead">UptimeRobot은 지정한 주소에 주기적으로 접속해서 “이 사이트 살아 있나요?”를 확인하는 무료 모니터링 도구입니다. 접속 기록이 생기므로 Render 서비스가 잠드는 것을 줄여 줍니다. 또 사이트가 죽었을 때 이메일로 알려 줍니다.</p>
+
+  <h3>설정 순서</h3>
+  <ol class="steps">
+    <li>uptimerobot.com에 가입하고 로그인합니다.</li>
+    <li><strong>+ New Monitor</strong>를 누릅니다.</li>
+    <li>Monitor Type은 <strong>HTTP(s)</strong>를 고릅니다.</li>
+    <li>Friendly Name에 이름(예: 우리반 도구함), URL에 Render 주소(<code>https://내서비스.onrender.com</code>)를 넣습니다.</li>
+    <li>Monitoring Interval(확인 간격)을 정하고 <strong>Create Monitor</strong>를 누릅니다.</li>
+    <li>이메일 알림을 켜 두면 사이트가 멈출 때 바로 알 수 있습니다.</li>
+  </ol>
+
+  <div class="box tip">
+    <strong>이 방법의 한계</strong>
+    UptimeRobot은 “꾸준히 깨워 두기” 용도로는 좋지만, 중요한 데이터는 항상 Supabase처럼 별도의 저장소에 보관하세요. 무료 플랜의 확인 간격과 기능은 바뀔 수 있으니 공식 안내를 확인하세요.
+  </div>
+</section>
+
+<!-- ============ 10. 전체 흐름 ============ -->
+<section id="flow">
+  <h2>10. 전체 흐름 한눈에 보기</h2>
+  <p>학급 앱 하나를 만든다고 가정하면 전체 흐름은 아래와 같습니다.</p>
+  <div class="flow">
+    <span>① Claude와 대화로 설계</span> <em>→</em>
+    <span>② 코드 파일 받기</span> <em>→</em>
+    <span>③ GitHub에 올리기</span> <em>→</em>
+    <span>④ Render로 배포</span> <em>→</em>
+    <span>⑤ Supabase에 데이터 연결</span> <em>→</em>
+    <span>⑥ UptimeRobot으로 감시</span>
+  </div>
+
+  <h3>단계별 한 줄 설명</h3>
+  <table>
+    <tr><th>단계</th><th>무엇을 하나요?</th><th>Claude에게 이렇게 말해 보세요</th></tr>
+    <tr><td>① 설계</td><td>무엇을 만들지 정하기</td><td>“우리 반 타이머 앱을 함께 설계하자. 필요한 기능을 질문해 줘.”</td></tr>
+    <tr><td>② 코드</td><td>파일 만들기</td><td>“index.html 하나로 완성된 코드를 주세요.”</td></tr>
+    <tr><td>③ GitHub</td><td>파일 보관과 공개</td><td>“GitHub에 올리는 순서를 단계별로 알려 주세요.”</td></tr>
+    <tr><td>④ Render</td><td>서버 배포</td><td>“Render 배포 설정값(Build/Start)을 알려 주세요.”</td></tr>
+    <tr><td>⑤ Supabase</td><td>데이터 저장</td><td>“점수를 Supabase에 저장하도록 코드를 고쳐 주세요.”</td></tr>
+    <tr><td>⑥ UptimeRobot</td><td>사이트 감시</td><td>“UptimeRobot에 등록할 주소와 확인 방법을 알려 주세요.”</td></tr>
+  </table>
+
+  <h3>막혔을 때 쓰는 질문 틀</h3>
+  <pre><code>[상황] Render 배포 로그에 빨간 글씨가 나와요.
+[시도] Build Command는 npm install로 넣었어요.
+[오류 메시지] (로그의 빨간 줄을 그대로 붙여넣기)
+[질문] 원인과 해결 방법을 초등 교사도 알 수 있게 단계별로 알려 주세요.</code></pre>
+</section>
+
+<!-- ============ 11. 용어사전 ============ -->
+<section id="glossary">
+  <h2>11. 용어 사전</h2>
+  <details><summary>API</summary><p>프로그램끼리 정보를 주고받는 약속된 창구. 예: 웹페이지가 Supabase에 점수를 보내는 통로.</p></details>
+  <details><summary>배포(Deploy)</summary>만든 프로그램을 인터넷에서 누구나 쓸 수 있게 올리는 일.</details>
+  <details><summary>브라우저</summary>크롬, 사파리, 엣지처럼 웹페이지를 여는 프로그램.</details>
+  <details><summary>터미널</summary>명령어를 글자로 입력해 컴퓨터를 조작하는 창. 윈도우는 명령 프롬프트 또는 PowerShell, 맥은 터미널.</details>
+  <details><summary>디버깅</summary>오류(버그)의 원인을 찾아 고치는 일. 오류 메시지를 AI에게 그대로 보여 주면 빠릅니다.</details>
+  <details><summary>환경 변수(Environment Variables)</summary>키처럼 공개하면 안 되는 값을 코드 밖에 따로 보관하는 설정.</details>
+  <details><summary>패키지(라이브러리)</summary>누군가 만들어 둔 부품 코드. <code>npm install</code>이나 <code>pip install</code>로 가져다 씀.</details>
+  <details><summary>오픈소스</summary>코드를 누구나 보고 쓸 수 있도록 공개한 소프트웨어.</details>
+</section>
+
+<!-- ============ 12. 체크리스트 ============ -->
+<section id="checklist">
+  <h2>12. 나의 바이브코딩 체크리스트</h2>
+  <p>하나씩 체크하며 진행해 보세요. 체크 상태는 이 브라우저에만 임시로 저장됩니다.</p>
+  <ul class="check" id="checklistBox">
+    <li><label><input type="checkbox" data-k="c1"> 바이브코딩이 무엇인지 설명할 수 있다</label></li>
+    <li><label><input type="checkbox" data-k="c2"> Claude Pro로 간단한 HTML 페이지를 받아 보았다</label></li>
+    <li><label><input type="checkbox" data-k="c3"> HTML, CSS, JavaScript의 역할을 구분할 수 있다</label></li>
+    <li><label><input type="checkbox" data-k="c4"> Node.js와 Python 3를 설치하고 버전을 확인했다</label></li>
+    <li><label><input type="checkbox" data-k="c5"> GitHub 저장소를 만들고 파일을 올렸다</label></li>
+    <li><label><input type="checkbox" data-k="c6"> GitHub Pages로 내 페이지 주소를 열어 보았다</label></li>
+    <li><label><input type="checkbox" data-k="c7"> Supabase 프로젝트와 표(Table)를 만들었다</label></li>
+    <li><label><input type="checkbox" data-k="c8"> Render에 저장소를 연결해 배포했다</label></li>
+    <li><label><input type="checkbox" data-k="c9"> UptimeRobot에 내 사이트 주소를 등록했다</label></li>
+    <li><label><input type="checkbox" data-k="c10"> 키와 개인정보를 공개 파일에 넣지 않는다는 것을 지킨다</label></li>
+  </ul>
+  <p class="progress" id="progressText"></p>
+</section>
+
+</main>
+
+<footer>
+  만든 날: 2026년 12월 · 모든 서비스의 요금과 화면 메뉴는 바뀔 수 있으니 공식 안내를 함께 확인하세요.
+</footer>
+
+<script>
+  (function () {
+    var boxes = document.querySelectorAll('#checklistBox input[type="checkbox"]');
+    var text = document.getElementById('progressText');
+    var KEY = 'vibe-guide-checklist';
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+
+    function update() {
+      var done = 0;
+      boxes.forEach(function (b) { if (b.checked) done++; });
+      text.textContent = '진행률: ' + done + ' / ' + boxes.length + ' 완료';
+    }
+    boxes.forEach(function (b) {
+      b.checked = !!saved[b.dataset.k];
+      b.addEventListener('change', function () {
+        saved[b.dataset.k] = b.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+        update();
+      });
+    });
+    update();
+  })();
+</script>
+
+</body>
+</html>
